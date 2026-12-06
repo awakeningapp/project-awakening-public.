@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>PROJECT AWAKENING</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AWAKENING">
+<style>
+:root{--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#263954;--blue:#69c8ff;--cyan:#9be5ff;--muted:#91a4bf;--text:#edf6ff;--green:#6de0b0;--gold:#f5cf75;--red:#ff7d91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173458 0%,#080d18 55%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:26px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:900;letter-spacing:.16em;color:var(--blue);font-size:12px}.subtitle{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:5px}
+.status{border:1px solid #285b69;background:#102b34;color:var(--green);border-radius:99px;padding:7px 11px;font-size:10px;letter-spacing:.12em;font-weight:800}
+main{max-width:1120px;margin:auto;padding:10px 20px 50px}
+.hero{border:1px solid #315071;border-radius:20px;padding:24px;background:linear-gradient(120deg,rgba(20,48,78,.96),rgba(12,21,37,.98) 62%);box-shadow:0 18px 60px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #65c8ff22;border-radius:50%;right:-70px;top:-100px;box-shadow:0 0 0 24px #65c8ff08,0 0 0 50px #65c8ff06}
+.hero-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;position:relative;z-index:1}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;font-weight:800}
+h1{font-size:clamp(26px,5vw,42px);margin:8px 0 4px;letter-spacing:.03em}
+.rank{font-size:14px;color:var(--blue);font-weight:900;letter-spacing:.2em}
+.levelbox{text-align:right;min-width:100px}.levelbox strong{display:block;font-size:30px;color:white}.levelbox span{font-size:10px;color:var(--muted);letter-spacing:.14em}
+.xp-row{display:flex;justify-content:space-between;font-size:12px;color:#c4d8ec;margin:23px 0 8px;position:relative;z-index:1}
+.bar{height:9px;border-radius:20px;background:#263951;overflow:hidden;position:relative;z-index:1}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#318bd2,#9be5ff);border-radius:20px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+.stat,.card{background:linear-gradient(145deg,#111d30,#0d1625);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat small,.muted{color:var(--muted);font-size:11px;letter-spacing:.08em}.stat strong{display:block;font-size:24px;margin-top:7px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 15px}
+.tab{white-space:nowrap;background:#111d30;color:#a9bdd3;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:750;font-size:12px;cursor:pointer}
+.tab.active{background:#153554;border-color:#4e9fd0;color:#eaf8ff}
+.view{display:none}.view.active{display:block}
+.section-title{font-size:18px;margin:8px 0 4px}.section-sub{font-size:12px;color:var(--muted);margin:0 0 16px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+label{display:block;font-size:11px;color:#a9bdd3;margin:11px 0 6px;font-weight:700}
+input,select,textarea{width:100%;background:#091321;color:var(--text);border:1px solid #30435e;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #69c8ff18}
+button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(100deg,#287db9,#54b9ed);color:#061321;font-weight:900;cursor:pointer;font-size:12px}
+button.secondary{background:#172840;color:#d8eaff;border:1px solid #345071}
+button.danger{background:#321c2a;color:#ffc2cb;border:1px solid #693444}
+button:disabled{opacity:.45;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.session{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #20324a}
+.session:last-child{border:0}.day{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:.1em}.session strong{display:block;font-size:13px;margin-top:4px}
+.pill{font-size:10px;border:1px solid #345071;color:#b9d5ed;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.logitem{padding:13px 0;border-bottom:1px solid #20324a}.logitem:last-child{border:0}
+.loghead{display:flex;justify-content:space-between;gap:10px;align-items:center}.loghead strong{font-size:13px}.logitem p{margin:6px 0 0;color:var(--muted);font-size:11px}
+.quest{padding:13px;border:1px solid #2a405c;border-radius:12px;background:#0d1929;margin:9px 0}.questhead{display:flex;justify-content:space-between;gap:10px}.quest strong{font-size:13px}.quest p{color:var(--muted);font-size:11px;margin:6px 0 10px}
+.quest.done{border-color:#28634f;background:#0c211f}.xp{color:var(--gold);font-size:11px;font-weight:900}
+.notice{font-size:11px;color:#a8bdd3;line-height:1.6;background:#0a1524;border:1px solid #243952;padding:12px;border-radius:11px;margin-top:12px}
+.empty{color:var(--muted);font-size:12px;padding:18px 0}
+.attr{padding:11px 0;border-bottom:1px solid #20324a}.attrhead{display:flex;justify-content:space-between;gap:10px;font-size:12px}.attrbar{height:7px;background:#263951;border-radius:9px;overflow:hidden;margin-top:8px}.attrbar i{display:block;height:100%;background:linear-gradient(90deg,#318bd2,#9be5ff)}.mini{font-size:10px;color:var(--muted)}.tilegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid #2a405c;border-radius:12px;padding:12px;background:#0d1929}.tile strong{display:block;font-size:12px}.tile p{font-size:11px;color:var(--muted);margin:6px 0}.tile.locked{opacity:.55}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.calday{border:1px solid #2a405c;border-radius:8px;text-align:center;padding:8px 2px;font-size:10px;color:var(--muted)}.calday.done{background:#12352f;border-color:#28634f;color:#a6f0cf}.calday.today{outline:1px solid var(--blue)}.pointrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+footer{max-width:1120px;margin:auto;padding:0 20px 30px;color:#61758f;font-size:10px;text-align:center;letter-spacing:.08em}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}header{padding-top:18px}.hero{padding:19px}.stat,.card{padding:14px}}
+@media(max-width:380px){.formgrid{grid-template-columns:1fr}.hero-top{display:block}.levelbox{text-align:left;margin-top:12px}}
+
+/* COMPLETE EDITION visual pass */
+:root{--blue:#58c7ff;--cyan:#b2edff;--panel:#101b2d;--line:#2b4565}
+body{background:radial-gradient(ellipse at 50% -18%,#1c4772 0%,#0a1423 38%,#070b13 78%);background-attachment:fixed}
+header{padding-top:22px}.brand{font-size:13px;text-shadow:0 0 18px #57c8ff66}.status{box-shadow:0 0 18px #42d6a022}
+.hero{background:linear-gradient(125deg,#142d49f5,#0c1729f7 62%,#101c30f5);border-color:#3b7097;box-shadow:0 18px 65px #0008,inset 0 1px #ffffff12}
+.hero:before{content:"AWAKENED";position:absolute;right:22px;bottom:12px;font-size:clamp(35px,8vw,76px);font-weight:950;letter-spacing:.14em;color:#a5e6ff08;pointer-events:none}
+.hero:after{border-color:#75d7ff30;box-shadow:0 0 0 24px #65c8ff0a,0 0 0 50px #65c8ff08,0 0 70px #3da9ff18}
+.stat,.card{box-shadow:0 10px 30px #0003,inset 0 1px #ffffff08;transition:transform .18s,border-color .18s}
+.stat:hover,.card:hover{border-color:#3c6a91}
+.stat strong{color:#f3f9ff;text-shadow:0 0 16px #70cfff22}
+.tab{transition:background .18s,border-color .18s,transform .18s}.tab:active,button:active{transform:scale(.98)}
+.tab.active{box-shadow:0 0 20px #47baff24,inset 0 1px #ffffff12}
+button{box-shadow:0 5px 16px #0003}button.secondary{box-shadow:none}
+.section-title{letter-spacing:.035em}.quest{position:relative;overflow:hidden}.quest:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#55caff,#8fe5ff);opacity:.8}
+.attrbar i{background:linear-gradient(90deg,#287fc0,#62d1ff,#b4f0ff);box-shadow:0 0 12px #61caff66}
+.evolution{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;padding:12px 4px 0}
+.evo-day{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;height:100%;min-width:0}
+.evo-bar{width:min(100%,28px);min-height:4px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#b1edff,#3299dc);box-shadow:0 0 16px #48baff33;transition:height .25s}
+.evo-day small{font-size:9px;color:var(--muted)}.evo-day b{font-size:9px;color:#d7edff;font-weight:700}
+.filter-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 0}
+.empty-state{padding:20px;border:1px dashed #36506d;border-radius:12px;color:var(--muted);text-align:center;font-size:12px}
+@media(max-width:480px){header{align-items:flex-start}.status{font-size:9px;padding:6px 8px}.tabs{margin:0 -4px}.tab{padding:10px 12px}.evolution{gap:4px}}
+
+
+/* 1.3 BETA — original violet/blue hunter interface */
+:root{--bg:#080711;--panel:#111020;--panel2:#19152c;--line:#39305d;--blue:#9b7cff;--cyan:#c4b5fd;--muted:#a59bbd;--text:#f5f0ff;--green:#78e6c0;--gold:#f6d47b;--red:#ff829d}
+body{background:radial-gradient(ellipse at 50% -18%,#39245f 0%,#100d20 38%,#070711 78%);background-attachment:fixed}
+.brand,.rank,.eyebrow,.day{color:#b9a0ff}.status{border-color:#5b438c;background:#211737;color:#c9b8ff;box-shadow:0 0 20px #9a70ff20}
+.hero{background:linear-gradient(125deg,#241943f5,#111020f7 58%,#17132bf5);border-color:#7254aa;box-shadow:0 18px 65px #0009,inset 0 1px #ffffff12}
+.hero:before{content:"SHADOW SYSTEM";color:#c2aaff0a}.hero:after{border-color:#b18cff33;box-shadow:0 0 0 24px #9d73ff0a,0 0 0 50px #9d73ff08,0 0 70px #9d73ff20}
+.bar{background:#30264a}.bar>i,.attrbar i{background:linear-gradient(90deg,#6946bd,#9b7cff,#c4b5fd);box-shadow:0 0 14px #9b7cff55}
+.stat,.card{background:linear-gradient(145deg,#17142a,#100e1d);border-color:#39305d}.tab{background:#17142a;border-color:#39305d;color:#c2b8d9}.tab.active{background:#30204d;border-color:#9b7cff;color:#fff;box-shadow:0 0 20px #9b7cff24}
+button{background:linear-gradient(100deg,#6744b5,#a184ff);color:#fff}button.secondary{background:#211a36;color:#e5dcff;border-color:#554477}input,select,textarea{background:#0c0a17;border-color:#453766}.quest{background:#151126;border-color:#4b3b70}.quest:before{background:linear-gradient(#9b7cff,#c4b5fd)}.calday{border-color:#43365f}.calday.done{background:#1b3c37;border-color:#347a67;color:#a6f0cf}.calday.today{outline-color:#b9a0ff}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 14px}.cal-head strong{font-size:14px;color:#e9ddff}.cal-head button{padding:8px 11px}.calday.rest{background:#211a35;border-color:#574578;color:#d4c4ff}.calday .dot{display:block;font-size:8px;line-height:1.2}.audio-now{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #514174;border-radius:13px;background:linear-gradient(110deg,#211936,#121020)}.audio-orb{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;font-size:24px;color:#eee5ff;background:radial-gradient(circle,#9b7cff,#39265d);box-shadow:0 0 24px #9b7cff55}.credit-person{padding:18px;margin-top:12px;border:1px solid #514174;border-radius:14px;background:linear-gradient(120deg,#211936,#121020)}.credit-person h2{margin:8px 0;color:#fff;letter-spacing:.12em}.credit-person b{color:#c4b5fd;font-size:12px;letter-spacing:.08em}.credit-person p{font-size:12px;color:var(--muted);margin-bottom:0}.credit-rank{font-size:10px;letter-spacing:.18em;color:#a98bff;font-weight:900}.credit-motto{text-align:center;color:#c4b5fd;font-size:11px;font-weight:900;letter-spacing:.15em;margin-top:18px}.mission-row{padding:12px;border:1px solid #4b3b70;border-radius:12px;background:#151126;margin:9px 0}.mission-row.done{border-color:#347a67;background:#10241f}.mission-row b{display:block;font-size:12px}.mission-row p{font-size:11px;color:var(--muted);margin:5px 0}.mission-row .mission-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px}.rank-trial{padding:14px;border:1px solid #6c529e;border-radius:13px;background:linear-gradient(120deg,#211936,#100e1d)}
+@media(max-width:760px){.credit-person{padding:14px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">PROJECT AWAKENING</div><div class="subtitle">REAL-WORLD HUNTER SYSTEM · BUILD 1.3 BETA</div></div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="hero-top">
+   <div><div class="eyebrow">HUNTER PROFILE</div><h1 id="heroName">ALFONSO</h1><div class="rank" id="rankText">RANK E · AWAKENED</div></div>
+   <div class="levelbox"><span>LEVEL</span><strong id="level">01</strong><span id="totalXp">0 TOTAL XP</span></div>
+  </div>
+  <div class="xp-row"><span>EXPERIENCIA</span><strong id="xpLabel">0 / 500 XP</strong></div>
+  <div class="bar"><i id="xpBar"></i></div>
+ </section>
+
+ <div class="notice">BUILD 2.1 COMPLETE EDITION · Sistema ampliado: atributos asignables, logros, inventario, títulos, calendario, recuperación y Data Core. Tus XP y registros anteriores se conservan. Cada ejercicio registrado suma entre 5 y 30 XP según el criterio seleccionado; récord +70 XP; rutina completa (5 ejercicios distintos) +70 XP; semana (4 días distintos) +150 XP.</div>
+ <div class="grid">
+  <div class="stat"><small>SESIONES REGISTRADAS</small><strong id="sessions">0</strong></div>
+  <div class="stat"><small>RÉCORDS PERSONALES</small><strong id="prs">0</strong></div>
+  <div class="stat"><small>XP TOTAL</small><strong id="xpStat">0</strong></div>
+  <div class="stat"><small>SEMANA ACTUAL</small><strong id="weekCount">0/4</strong></div>
+ </div>
+
+ <nav class="tabs">
+  <button class="tab active" data-tab="dashboard">INICIO</button>
+  <button class="tab" data-tab="log">REGISTRAR SESIÓN</button>
+  <button class="tab" data-tab="records">RÉCORDS</button>
+  <button class="tab" data-tab="quests">MISIONES</button>
+  <button class="tab" data-tab="history">HISTORIAL</button>
+  <button class="tab" data-tab="calendar">CALENDARIO</button>
+  <button class="tab" data-tab="achievements">LOGROS</button>
+  <button class="tab" data-tab="recovery">RECUPERACIÓN</button>
+  <button class="tab" data-tab="inventory">INVENTARIO</button>
+  <button class="tab" data-tab="titles">TÍTULOS</button>
+  <button class="tab" data-tab="core">DATA CORE</button>
+  <button class="tab" data-tab="audio">AUDIO SYSTEM</button>
+  <button class="tab" data-tab="credits">CRÉDITOS</button>
+  <button class="tab" data-tab="settings">DATOS</button>
+ </nav>
+
+ <section class="view active" id="dashboard">
+  <div class="two">
+   <div class="card">
+    <h2 class="section-title">CALENDARIO DEL CAZADOR</h2><p class="section-sub">Tu división semanal registrada</p>
+    <div class="session"><div><span class="day">LUNES</span><strong>Pecho / Hombro / Tríceps</strong></div><span class="pill">PUSH</span></div>
+    <div class="session"><div><span class="day">MARTES</span><strong>Espalda / Bíceps / Antebrazo</strong></div><span class="pill">PULL</span></div>
+    <div class="session"><div><span class="day">MIÉRCOLES</span><strong>Pierna completa / Abdomen</strong></div><span class="pill">LEGS</span></div>
+    <div class="session"><div><span class="day">JUEVES</span><strong>Pecho · énfasis</strong></div><span class="pill">PUSH+</span></div>
+    <div class="session"><div><span class="day">VIERNES</span><strong>Espalda · énfasis</strong></div><span class="pill">PULL+</span></div>
+    <div class="notice">Regla SKIP: si una semana entrenas cuatro días, la sesión pendiente se omite. No hay penalización ni XP negativo. Sábado y domingo quedan como recuperación.</div>
+   </div>
+   <div class="card">
+    <h2 class="section-title">ESTADO DEL CAZADOR</h2><p class="section-sub">Indicadores de actividad, no calificaciones físicas</p>
+    <div id="attributeList"></div>
+    <div class="notice">Los puntos de atributo se asignan manualmente. Récord nuevo: +2 puntos (o +3 en un ejercicio compuesto importante). Semana completa: +1 punto. Tienes 3 puntos iniciales.</div>
+    <div id="attributePoints" class="pointrow"></div>
+    <div class="notice">La recuperación también forma parte del progreso. No entrenes con dolor ni persigas récords a costa de la técnica.</div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <h2 class="section-title">EVOLUCIÓN RECIENTE</h2><p class="section-sub">Actividad de los últimos siete días · ejercicios registrados</p>
+   <div id="evolutionChart" class="evolution"></div>
+   <div class="notice" id="evolutionSummary">Tu progreso se construye con constancia y recuperación.</div>
+  </div>
+ </section>
+
+ <section class="view" id="log">
+  <div class="two">
+   <div class="card">
+    <h2 class="section-title">REGISTRAR ENTRENAMIENTO</h2><p class="section-sub">Añade los ejercicios que realizaste hoy</p>
+    <form id="workoutForm">
+     <label>Fecha</label><input type="date" id="workoutDate" required>
+     <label>Sesión</label><select id="sessionType"><option value="Pecho / Hombro / Tríceps">Lunes · Pecho / Hombro / Tríceps</option><option value="Espalda / Bíceps / Antebrazo">Martes · Espalda / Bíceps / Antebrazo</option><option value="Pierna completa / Abdomen">Miércoles · Pierna / Abdomen</option><option value="Pecho · énfasis">Jueves · Pecho énfasis</option><option value="Espalda · énfasis">Viernes · Espalda énfasis</option><option value="Otro entrenamiento">Otro entrenamiento</option></select>
+     <label>Ejercicio</label><input id="exercise" placeholder="Ej. Press banca" required>
+     <div class="formgrid">
+      <div><label>Peso (kg)</label><input type="number" id="weight" min="0" step="0.5" placeholder="Ej. 60" required></div>
+      <div><label>Repeticiones</label><input type="number" id="reps" min="1" step="1" placeholder="Ej. 10" required></div>
+      <div><label>Series</label><input type="number" id="sets" min="1" step="1" value="3" required></div>
+      <div><label>Esfuerzo (opcional)</label><select id="effort"><option value="">No registrar</option><option>Fácil</option><option>Moderado</option><option>Exigente</option></select></div>
+      <div><label>XP del ejercicio</label><select id="exerciseXp"><option value="5">5 · Registro básico</option><option value="10">10 · Técnica cuidada</option><option value="15">15 · Trabajo programado completado</option><option value="20">20 · Progreso gradual</option><option value="25">25 · Ejecución compleja controlada</option><option value="30">30 · Hito especial validado</option></select></div>
+     </div>
+     <label>Notas (opcional)</label><textarea id="notes" rows="2" placeholder="Técnica, sensaciones, observaciones..."></textarea>
+     <div class="actions"><button type="submit">GUARDAR EJERCICIO</button><button type="button" class="secondary" id="clearForm">LIMPIAR</button></div>
+    </form>
+   </div>
+   <div class="card">
+    <h2 class="section-title">RECOMPENSAS</h2><p class="section-sub">XP por registrar sesiones y progresos</p>
+    <div class="session"><div><strong>Sesión completada</strong><span class="muted">Una recompensa por fecha</span></div><span class="xp">+70 XP</span></div>
+    <div class="session"><div><strong>Nuevo récord registrado</strong><span class="muted">Progreso registrado con técnica cuidada</span></div><span class="xp">+70 XP</span></div>
+    <div class="session"><div><strong>Meta semanal</strong><span class="muted">4 sesiones distintas en lunes-viernes</span></div><span class="xp">+150 XP</span></div>
+    <div class="session"><div><strong>Ejercicio registrado</strong><span class="muted">Recompensa base</span></div><span class="xp">+5 XP</span></div>
+    <div class="session"><div><strong>Sesión abandonada voluntariamente</strong><span class="muted">No aplica por dolor, enfermedad o seguridad</span></div><span class="xp">−100 XP</span></div>
+    <div class="notice">Las recompensas son gamificación, no una razón para añadir series o entrenar más. Registra lo que ya hiciste.</div><div class="actions"><button type="button" class="danger" id="abandonSession">REGISTRAR SESIÓN ABANDONADA (−100 XP)</button><button type="button" class="danger" id="simpleSetPenalty">REGISTRAR SET SENCILLO OMITIDO (−20 XP)</button></div><div class="notice">Solo registra esta penalización si decides abandonar voluntariamente. No la uses por descanso programado, dolor, lesión, enfermedad, mareo o cualquier motivo de seguridad. El set sencillo omitido solo se registra si fue una decisión voluntaria y segura.</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="records">
+  <div class="card">
+   <h2 class="section-title">INVENTARIO DE MARCAS</h2><p class="section-sub">Punto de partida declarado por el cazador</p>
+   <div id="recordList"></div>
+   <div class="notice">Las marcas iniciales son referencias históricas, no objetivos que debas repetir en cada sesión. En mancuernas, el peso se muestra por mano.</div>
+  </div>
+ </section>
+
+ <section class="view" id="quests">
+  <div class="card"><h2 class="section-title">DAILY SYSTEM MISSIONS</h2><p class="section-sub">Misiones mixtas: objetivos fijos y encargos rotativos según tu rango</p><div id="rankMissionList"></div></div>
+  <div class="card" style="margin-top:14px"><h2 class="section-title">EVALUACIÓN SECRETA DE ASCENSO</h2><p class="section-sub">El rango también requiere constancia, técnica y recuperación responsable</p><div id="rankTrial"></div></div>
+  <div class="two">
+   <div class="card"><h2 class="section-title">DAILY QUEST</h2><p class="section-sub">Misión diaria</p><div class="quest"><div class="questhead"><strong>Completar la sesión programada</strong><span class="xp">+70 XP</span></div><p>Registra al menos cinco ejercicios distintos en la sesión. Una recompensa por fecha.</p><span class="pill" id="dailyStatus">PENDIENTE</span></div></div>
+   <div class="card"><h2 class="section-title">WEEKLY QUEST</h2><p class="section-sub">Misión semanal</p><div class="quest"><div class="questhead"><strong>Completar 4 sesiones</strong><span class="xp">+150 XP</span></div><p>Registra cuatro días distintos de lunes a viernes. La quinta sesión es opcional.</p><span class="pill" id="weeklyStatus">0 / 4</span></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2 class="section-title">SPECIAL QUEST</h2><p class="section-sub">Logros especiales</p><div class="quest"><strong>Primer registro</strong><p>Guardar tu primer entrenamiento.</p><span class="pill" id="firstStatus">PENDIENTE</span></div><div class="quest"><strong>Semana constante</strong><p>Completar cuatro sesiones en una semana.</p><span class="pill" id="weekStatus2">PENDIENTE</span></div></div>
+ </section>
+
+ <section class="view" id="history">
+  <div class="card"><h2 class="section-title">HISTORIAL DE ENTRENAMIENTO</h2><p class="section-sub">Busca por ejercicio, grupo muscular o fecha</p><div class="filter-row"><input id="historySearch" type="search" placeholder="Buscar ejercicio o sesión..."><button type="button" class="secondary" id="clearHistorySearch">LIMPIAR</button></div><div id="historyList"><div class="empty">Todavía no hay sesiones registradas.</div></div></div>
+ </section>
+
+ <section class="view" id="calendar"><div class="card"><h2 class="section-title">CALENDARIO DEL CAZADOR</h2><p class="section-sub">Actividad registrada por día · los descansos también cuentan</p><div id="calendarView"></div></div></section>
+ <section class="view" id="achievements"><div class="card"><h2 class="section-title">ARCHIVO DE LOGROS</h2><p class="section-sub">Desbloqueos basados en tu historial</p><div id="achievementList" class="tilegrid"></div></div></section>
+ <section class="view" id="recovery"><div class="two"><div class="card"><h2 class="section-title">REST & RECOVERY</h2><p class="section-sub">Registrar descanso y recuperación sin penalizaciones</p><label>Fecha</label><input type="date" id="restDate"><label>Estado general</label><select id="restStatus"><option>Recuperación normal</option><option>Necesito descanso extra</option><option>Molestia o dolor: no entrené</option><option>Enfermedad o malestar</option></select><label>Nota opcional</label><textarea id="restNote" rows="2" placeholder="Cómo te encuentras..."></textarea><div class="actions"><button id="saveRest">GUARDAR REGISTRO</button></div></div><div class="card"><h2 class="section-title">REGISTROS RECIENTES</h2><div id="restList"></div><div class="notice">Descansar por dolor, enfermedad, mareo o fatiga inusual nunca genera penalización. Si hay dolor persistente, consulta a un profesional.</div></div></div></section>
+ <section class="view" id="inventory"><div class="card"><h2 class="section-title">INVENTARIO</h2><p class="section-sub">Insignias obtenidas por hitos reales</p><div id="inventoryList" class="tilegrid"></div></div></section>
+ <section class="view" id="titles"><div class="card"><h2 class="section-title">TÍTULOS DEL CAZADOR</h2><p class="section-sub">Desbloquea títulos y equipa uno en tu perfil</p><div id="titleList"></div></div></section>
+ <section class="view" id="core"><div class="card"><h2 class="section-title">DATA CORE</h2><p class="section-sub">Resumen cuantitativo de tu evolución</p><div id="dataCore" class="tilegrid"></div></div></section>
+ <section class="view" id="audio">
+  <div class="two">
+   <div class="card"><h2 class="section-title">AWAKENING PLAYER</h2><p class="section-sub">Banda sonora personal y ambiente automático por sección</p>
+    <div class="audio-now"><div class="audio-orb">♫</div><div><b id="audioTrackName">Sin pista seleccionada</b><div class="mini" id="audioContext">Selecciona una pista para comenzar</div></div></div>
+    <audio id="awakeningAudio" controls preload="none" style="width:100%;margin-top:12px"></audio>
+    <label>Volumen</label><input id="audioVolume" type="range" min="0" max="1" step="0.05" value="0.65">
+    <div class="actions"><button id="audioAuto" type="button">AUTO: ACTIVADO</button><button class="secondary" id="audioMute" type="button">SILENCIAR</button></div>
+    <div class="notice">La reproducción automática depende de los permisos del navegador. En el primer uso tendrás que iniciar el audio manualmente. La música del anime no viene incluida; puedes cargar archivos propios o pistas con licencia.</div>
+   </div>
+   <div class="card"><h2 class="section-title">BIBLIOTECA DEL CAZADOR</h2><p class="section-sub">Asigna pistas locales a cada ambiente. Los archivos no se suben a internet.</p>
+    <label>Inicio / menú</label><input type="file" accept="audio/*" id="audioHome">
+    <label>Misiones / mazmorras</label><input type="file" accept="audio/*" id="audioQuest">
+    <label>Entrenamiento</label><input type="file" accept="audio/*" id="audioTraining">
+    <label>Ascenso de rango</label><input type="file" accept="audio/*" id="audioRank">
+    <div class="notice">Puedes usar música original, libre de derechos o archivos que tengas autorización para utilizar. Las pistas seleccionadas se mantienen mientras la aplicación esté abierta.</div>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="credits"><div class="card credits-card"><div class="eyebrow">FOUNDERS & ORIGINAL HUNTERS</div><h2 class="section-title">DOS CAZADORES · UN SISTEMA</h2>
+  <div class="credit-person"><span class="credit-rank">FUNDADOR</span><h2>ALFONSO</h2><b>EL ARQUITECTO DEL SISTEMA</b><p>Creador de la idea original y visionario detrás de PROJECT AWAKENING.</p></div>
+  <div class="credit-person"><span class="credit-rank">PRIMER CAZADOR</span><h2>MIGUEL</h2><b>EL PIONERO DE LAS PRUEBAS</b><p>Primer evaluador del sistema, colaborador del desarrollo y explorador de sus funciones.</p></div>
+  <div class="credit-motto">TWO HUNTERS. ONE SYSTEM. ONE AWAKENING.</div>
+ </div></section>
+ <section class="view" id="settings">
+  <div class="two">
+   <div class="card"><h2 class="section-title">PERFIL DEL CAZADOR</h2><p class="section-sub">Personaliza tu perfil</p><label>Nombre</label><input id="nameInput" value="ALFONSO"><div class="actions"><button id="saveName">GUARDAR NOMBRE</button></div><div class="notice">Rangos: E Despertado · D Cazador · C Cazador común · B Cazador experimentado · A Cazador de Élite · S Maestro de gremio · ??? Monarca.</div></div>
+   <div class="card"><h2 class="section-title">DATOS Y RESPALDO</h2><p class="section-sub">Tus registros se guardan localmente en este navegador</p><div class="actions"><button id="exportData">EXPORTAR RESPALDO</button><button class="secondary" id="importButton">IMPORTAR RESPALDO</button><input type="file" id="importFile" accept="application/json" hidden></div><div class="notice">Exporta un respaldo periódicamente. Si borras los datos del navegador o cambias de dispositivo, importa tu archivo para recuperar el historial.</div><div class="actions"><button class="danger" id="resetData">RESTABLECER DATOS</button></div></div>
+  </div>
+ </section>
+</main>
+<footer>PROJECT AWAKENING 1.3 BETA · ARISE · ALFONSO / MIGUEL</footer>
+<script>
+const KEY='projectAwakening_public_v2';
+const LEGACY_KEY='projectAwakening_public_v1';
+const EXERCISE_XP=5, ROUTINE_XP=70, WEEKLY_XP=150, PR_XP=70, ABANDON_PENALTY=100, SIMPLE_SET_PENALTY=20;
+const initialRecords=[];
+const backupSeed={name:'CAZADOR',xp:0,logs:[],claimedDays:[],claimedWeeks:[],records:[],prCount:0,attributes:{fuerza:0,resistencia:0,tecnica:0,disciplina:0,recuperacion:0,constancia:0},penalties:[],attributePoints:3,restLogs:[],equippedTitle:'Despertado',schemaVersion:3};
+let data=load();
+function freshData(){return {name:'CAZADOR',xp:0,logs:[],claimedDays:[],claimedWeeks:[],records:initialRecords,prCount:0,attributes:{fuerza:0,resistencia:0,tecnica:0,disciplina:0,recuperacion:0,constancia:0},penalties:[],attributePoints:3,restLogs:[],equippedTitle:'Despertado',schemaVersion:2}}
+function normalizeData(d){const n={...freshData(),...d};n.logs=Array.isArray(n.logs)?n.logs:[];n.records=Array.isArray(n.records)?n.records:initialRecords;n.claimedDays=Array.isArray(n.claimedDays)?n.claimedDays:[];n.claimedWeeks=Array.isArray(n.claimedWeeks)?n.claimedWeeks:[];n.penalties=Array.isArray(n.penalties)?n.penalties:[];n.restLogs=Array.isArray(n.restLogs)?n.restLogs:[];n.attributePoints=Number.isFinite(Number(n.attributePoints))?Number(n.attributePoints):3;n.equippedTitle=n.equippedTitle||'Despertado';n.attributes={...freshData().attributes,...(n.attributes||{})};n.schemaVersion=3;return n}
+function load(){try{const v2=localStorage.getItem(KEY);if(v2)return normalizeData(JSON.parse(v2));const old=localStorage.getItem(LEGACY_KEY);if(old){const migrated=normalizeData(JSON.parse(old));localStorage.setItem(KEY,JSON.stringify(migrated));return migrated;}return normalizeData(backupSeed)}catch(e){return normalizeData(backupSeed)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dateISO(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function weekKey(date){let d=new Date(date+'T12:00:00');let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+3);let first=new Date(d.getFullYear(),0,4);let firstDay=(first.getDay()+6)%7;first.setDate(first.getDate()-firstDay+3);let w=1+Math.round((d-first)/(7*86400000));return d.getFullYear()+'-W'+String(w).padStart(2,'0')}
+function weekday(date){return new Date(date+'T12:00:00').getDay()}
+function rank(x){return x>=250000?'S':x>=120000?'A':x>=55000?'B':x>=20000?'C':x>=5000?'D':'E'}
+function rankName(r){return ({E:'Despertado',D:'Cazador',C:'Cazador común',B:'Cazador experimentado',A:'Cazador de Élite',S:'Maestro de gremio'})[r]||'Monarca'}
+function fmt(n){return Number(n).toLocaleString('es-MX',{maximumFractionDigits:2})}
+const ATTRS=[['fuerza','STR','Fuerza'],['resistencia','END','Resistencia'],['recuperacion','VIT','Recuperación'],['tecnica','TEC','Técnica'],['disciplina','DIS','Disciplina'],['constancia','CON','Constancia']];
+function allocateAttribute(key){if(data.attributePoints<=0)return;data.attributes[key]=(data.attributes[key]||0)+1;data.attributePoints--;save()}
+function unlocked(){
+ const days=new Set(data.logs.map(x=>x.date)), sessions=days.size, logs=data.logs.length, prs=Number(data.prCount||0), weeks=data.claimedWeeks.length, rests=(data.restLogs||[]).length;
+ const defs=[
+ ['Primer despertar','Guarda tu primer ejercicio',logs>=1],['En marcha','Registra 10 ejercicios',logs>=10],['Archivo activo','Registra 25 ejercicios',logs>=25],['Veterano del registro','Registra 50 ejercicios',logs>=50],['Cronista','Registra 100 ejercicios',logs>=100],['Biblioteca viviente','Registra 250 ejercicios',logs>=250],['Constancia inicial','Registra 5 días distintos',sessions>=5],['Ritmo establecido','Registra 10 días distintos',sessions>=10],['Cazador constante','Registra 20 días distintos',sessions>=20],['Presencia habitual','Registra 30 días distintos',sessions>=30],
+ ['Primer hito','Consigue un récord personal',prs>=1],['Coleccionista','Consigue 5 récords',prs>=5],['Evolución','Consigue 10 récords',prs>=10],['Archivo de marcas','Consigue 20 récords',prs>=20],['Leyenda de marcas','Consigue 30 récords',prs>=30],['Semana inicial','Completa una semana de 4 días',weeks>=1],['Tres semanas','Completa 3 semanas',weeks>=3],['Mes disciplinado','Completa 4 semanas',weeks>=4],['Racha de temporada','Completa 8 semanas',weeks>=8],['Constancia legendaria','Completa 12 semanas',weeks>=12],
+ ['Primer descanso','Registra recuperación',rests>=1],['Escucha al sistema','Registra 5 descansos',rests>=5],['Recuperación consciente','Registra 10 descansos',rests>=10],['Equilibrio','Registra 20 descansos',rests>=20],['Maestro del equilibrio','Registra 40 descansos',rests>=40],['Primeros pasos','Alcanza 5,000 XP',data.xp>=5000],['Cazador D','Alcanza rango D',data.xp>=5000],['Cazador C','Alcanza rango C',data.xp>=20000],['Cazador B','Alcanza rango B',data.xp>=55000],['Cazador A','Alcanza rango A',data.xp>=120000],
+ ['Rango S','Alcanza rango S',data.xp>=250000],['Reserva de XP','Acumula 10,000 XP',data.xp>=10000],['Gran reserva','Acumula 25,000 XP',data.xp>=25000],['Núcleo avanzado','Acumula 50,000 XP',data.xp>=50000],['Poder creciente','Acumula 75,000 XP',data.xp>=75000],['Energía de élite','Acumula 100,000 XP',data.xp>=100000],['Cima de rango','Acumula 150,000 XP',data.xp>=150000],['Poder nacional','Acumula 200,000 XP',data.xp>=200000],['Umbral S','Acumula 250,000 XP',data.xp>=250000],['Más allá','Acumula 400,000 XP',data.xp>=400000],
+ ['Primer atributo','Asigna un punto de atributo',Object.values(data.attributes||{}).some(x=>x>0)],['Desarrollo','Asigna 5 puntos de atributo',Object.values(data.attributes||{}).reduce((a,b)=>a+b,0)>=5],['Especialización','Asigna 10 puntos de atributo',Object.values(data.attributes||{}).reduce((a,b)=>a+b,0)>=10],['Perfil equilibrado','Mejora 4 atributos diferentes',Object.values(data.attributes||{}).filter(x=>x>0).length>=4],['Seis dimensiones','Mejora los 6 atributos',Object.values(data.attributes||{}).filter(x=>x>0).length>=6],['Explorador','Registra 3 tipos de sesión distintos',new Set(data.logs.map(x=>x.session)).size>=3],['Versátil','Registra 5 tipos de sesión distintos',new Set(data.logs.map(x=>x.session)).size>=5],['Planificador','Registra 3 fechas de recuperación',rests>=3],['Regreso','Registra actividad en dos meses distintos',new Set(data.logs.map(x=>x.date.slice(0,7))).size>=2],['Veterano del sistema','Registra actividad en seis meses distintos',new Set(data.logs.map(x=>x.date.slice(0,7))).size>=6]
+ ];return defs.map(([n,d,ok])=>[n,d,!!ok]);
+}
+function renderRankMissions(){
+ const r=rank(data.xp), names={E:'Despertado',D:'Cazador',C:'Cazador común',B:'Cazador experimentado',A:'Cazador de Élite',S:'Maestro de gremio'};
+ const rankTasks={E:[['Registrar una actividad','Guarda un ejercicio o una sesión de recuperación',10,'activity'],['Conocer el sistema','Revisa tu perfil y atributos',10,'profile'],['Cuidar el descanso','Registra recuperación o confirma descanso',15,'recovery']],D:[['Bitácora del cazador','Registra una sesión planificada',15,'activity'],['Exploración del historial','Consulta tu historial de actividad',10,'profile'],['Equilibrio diario','Registra recuperación',15,'recovery']],C:[['Rutina organizada','Registra una sesión planificada',20,'activity'],['Revisión táctica','Consulta tus atributos e historial',15,'profile'],['Recuperación estratégica','Registra descanso o recuperación',20,'recovery']],B:[['Constancia de élite','Registra actividad según tu plan',25,'activity'],['Análisis del cazador','Revisa tu evolución semanal',15,'profile'],['Protocolo de recuperación','Registra recuperación',20,'recovery']],A:[['Operación de rango A','Completa una actividad planificada',30,'activity'],['Auditoría de progreso','Revisa historial y atributos',20,'profile'],['Equilibrio avanzado','Registra recuperación',25,'recovery']],S:[['Orden del gremio','Registra actividad planificada',35,'activity'],['Informe de maestro','Revisa tu evolución',25,'profile'],['Recuperación de alto nivel','Registra recuperación',30,'recovery']]};
+ const today=dateISO(),baseTasks=rankTasks[r]||rankTasks.S,seed=Number(today.replaceAll('-',''))+r.charCodeAt(0),rot=seed%baseTasks.length,tasks=[baseTasks[0],baseTasks[(rot+1)%baseTasks.length],baseTasks[(rot+2)%baseTasks.length]],claimed=data.missionClaims||[];const html=tasks.map((t,i)=>{const id=today+'-'+r+'-'+i,done=claimed.includes(id);return `<div class="mission-row ${done?'done':''}"><b>${done?'✓':'◇'} ${t[0]}</b><p>${t[1]}</p><div class="mission-meta"><span class="xp">+${t[2]} XP</span><button class="secondary" data-mission="${id}" data-kind="${t[3]}" ${done?'disabled':''}>${done?'COMPLETADA':'RECLAMAR'}</button></div></div>`}).join('');const host=document.getElementById('rankMissionList');if(host){host.innerHTML=`<div class="mini">RANGO ${r} · ${names[r]||'Monarca'} · 3 misiones fijas + encargos rotativos de acuerdo con tu rango</div>`+html;host.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{const kind=b.dataset.kind,valid=kind==='activity'?data.logs.some(x=>x.date===today):kind==='recovery'?(data.restLogs||[]).some(x=>x.date===today):true;if(!valid){alert(kind==='activity'?'Registra primero una actividad que ya hayas realizado.':kind==='recovery'?'Registra recuperación o descanso si corresponde.':'Abre el perfil y revisa tus atributos.');return;}data.missionClaims=data.missionClaims||[];if(data.missionClaims.includes(b.dataset.mission))return;data.missionClaims.push(b.dataset.mission);const xp=tasks.find((t,i)=>today+'-'+r+'-'+i===b.dataset.mission)?.[2]||10;data.xp+=xp;save();alert('Misión reclamada: +'+xp+' XP')})}
+ const trial=document.getElementById('rankTrial');if(trial){const next={E:'D',D:'C',C:'B',B:'A',A:'S',S:'???'}[r]||'???';const req={E:5000,D:20000,C:55000,B:120000,A:250000,S:400000}[r]||400000;const totalDays=new Set(data.logs.map(x=>x.date)).size,weekCount=data.claimedWeeks.length,restCount=(data.restLogs||[]).length;const ready=data.xp>=req&&totalDays>=Math.min(8,({E:8,D:15,C:25,B:40,A:60,S:90}[r]||90))&&weekCount>=({E:1,D:2,C:3,B:5,A:8,S:12}[r]||12)&&restCount>=({E:1,D:2,C:3,B:5,A:8,S:12}[r]||12);trial.innerHTML=`<div class="rank-trial"><b>PRUEBA SECRETA · RANGO ${r} → ${next}</b><p class="mini">Requisitos: ${fmt(req)} XP · ${({E:8,D:15,C:25,B:40,A:60,S:90}[r]||90)} días distintos de actividad · ${({E:1,D:2,C:3,B:5,A:8,S:12}[r]||12)} semanas completadas · ${({E:1,D:2,C:3,B:5,A:8,S:12}[r]||12)} registros de recuperación.</p><p class="mini">La evaluación valora constancia, registro, técnica y recuperación; nunca exige cargas máximas, entrenar con dolor ni pruebas extremas.</p><span class="pill">${ready?'REQUISITOS PRELIMINARES CUMPLIDOS':'EN PROGRESO'}</span></div>`}
+}
+function renderModules(){
+ renderRankMissions();
+ const al=document.getElementById('attributeList');if(al)al.innerHTML=ATTRS.map(([k,code,label])=>`<div class="attr"><div class="attrhead"><span><b class="day">${code}</b> · ${label}</span><strong>${Number(data.attributes[k]||0)} pts</strong></div><div class="attrbar"><i style="width:${Math.min(100,(Number(data.attributes[k]||0)/20)*100)}%"></i></div><div class="pointrow"><span class="mini">Puntos disponibles: ${data.attributePoints}</span><button class="secondary" data-attr="${k}" ${data.attributePoints<=0?'disabled':''}>+1 ASIGNAR</button></div></div>`).join('');
+ al?.querySelectorAll('[data-attr]').forEach(b=>b.onclick=()=>allocateAttribute(b.dataset.attr));
+ const days=new Set(data.logs.map(x=>x.date)),rests=new Set((data.restLogs||[]).map(x=>x.date));const now=new Date();if(!window.calendarCursor)window.calendarCursor={y:now.getFullYear(),m:now.getMonth()};const cy=calendarCursor.y,cm=calendarCursor.m;const first=new Date(cy,cm,1),start=first.getDay(),count=new Date(cy,cm+1,0).getDate();let cal=`<div class="cal-head"><button class="secondary" type="button" id="calPrev">◀</button><strong>${first.toLocaleDateString('es-MX',{month:'long',year:'numeric'}).toUpperCase()}</strong><button class="secondary" type="button" id="calNext">▶</button></div><div class="actions" style="margin:0 0 10px"><button class="secondary" type="button" id="calToday">MES ACTUAL</button></div><div class="calendar">`+['D','L','M','M','J','V','S'].map(x=>`<div class="calday">${x}</div>`).join('');for(let i=0;i<start;i++)cal+='<div></div>';for(let d=1;d<=count;d++){const dt=cy+'-'+String(cm+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const isRest=rests.has(dt)&&!days.has(dt);cal+=`<div class="calday ${days.has(dt)?'done':isRest?'rest':''} ${dt===dateISO()?'today':''}">${d}<span class="dot">${days.has(dt)?'ENT':isRest?'REC':''}</span></div>`}cal+='</div>';document.getElementById('calendarView').innerHTML=cal+`<p class="mini">${days.size} días de entrenamiento y ${rests.size} registros de recuperación en todo el historial. Verde = entrenamiento · violeta = recuperación.</p>`;document.getElementById('calPrev').onclick=()=>{calendarCursor.m--;if(calendarCursor.m<0){calendarCursor.m=11;calendarCursor.y--}renderModules()};document.getElementById('calNext').onclick=()=>{calendarCursor.m++;if(calendarCursor.m>11){calendarCursor.m=0;calendarCursor.y++}renderModules()};document.getElementById('calToday').onclick=()=>{calendarCursor={y:now.getFullYear(),m:now.getMonth()};renderModules()};
+ const ach=unlocked();document.getElementById('achievementList').innerHTML=ach.map(([n,d,ok])=>`<div class="tile ${ok?'':'locked'}"><strong>${ok?'✦':'◇'} ${n}</strong><p>${d}</p><span class="pill">${ok?'DESBLOQUEADO':'BLOQUEADO'}</span></div>`).join('');
+ document.getElementById('inventoryList').innerHTML=ach.filter(x=>x[2]).map(x=>`<div class="tile"><strong>✦ ${x[0]}</strong><p>Insignia de logro</p><span class="pill">OBTENIDO</span></div>`).join('')||'<div class="empty">Aún no hay objetos desbloqueados.</div>';
+ const titles=[['Despertado',true,'Título inicial'],['Constante',days.size>=5,'5 días distintos registrados'],['Récord viviente',Number(data.prCount||0)>=5,'5 récords personales'],['Cazador disciplinado',data.claimedWeeks.length>=3,'3 semanas completas'],['Veterano',data.logs.length>=50,'50 ejercicios registrados']];document.getElementById('titleList').innerHTML=titles.map(([n,ok,desc])=>`<div class="session"><div><strong>${n}</strong><span class="mini" style="display:block">${desc}</span></div><button class="secondary" data-title="${n}" ${ok?'':'disabled'}>${data.equippedTitle===n?'EQUIPADO':'EQUIPAR'}</button></div>`).join('');document.querySelectorAll('[data-title]').forEach(b=>b.onclick=()=>{data.equippedTitle=b.dataset.title;save()});
+ document.getElementById('restList').innerHTML=(data.restLogs||[]).slice().reverse().slice(0,8).map(r=>`<div class="logitem"><div class="loghead"><strong>${esc(r.status)}</strong><span class="pill">${esc(r.date)}</span></div>${r.note?`<p>${esc(r.note)}</p>`:''}</div>`).join('')||'<div class="empty">Sin registros de recuperación.</div>';
+ const totalReps=data.logs.reduce((a,x)=>a+Number(x.reps||0)*Number(x.sets||1),0),totalSets=data.logs.reduce((a,x)=>a+Number(x.sets||0),0);document.getElementById('dataCore').innerHTML=[['XP acumulada',fmt(data.xp)],['Ejercicios registrados',data.logs.length],['Días activos',days.size],['Series registradas',totalSets],['Repeticiones registradas',totalReps],['Récords',data.records.length],['Penalizaciones',data.penalties.length],['Título equipado',data.equippedTitle||'Despertado']].map(([a,b])=>`<div class="tile"><p>${a}</p><strong>${b}</strong></div>`).join('');
+ const points=document.getElementById('attributePoints');if(points)points.innerHTML=`<span class="pill">${data.attributePoints} PUNTOS SIN ASIGNAR</span>`;
+}
+function renderEvolution(){
+ const host=document.getElementById('evolutionChart');if(!host)return;
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push(dateISO(d));}
+ const counts=days.map(day=>data.logs.filter(x=>x.date===day).length),max=Math.max(1,...counts);
+ host.innerHTML=days.map((day,i)=>{const h=counts[i]?Math.max(8,counts[i]/max*100):3;const label=new Date(day+'T12:00:00').toLocaleDateString('es-MX',{weekday:'short'}).replace('.','');return `<div class="evo-day"><b>${counts[i]}</b><div class="evo-bar" style="height:${h}%"></div><small>${label}</small></div>`}).join('');
+ const total=counts.reduce((a,b)=>a+b,0),active=counts.filter(x=>x>0).length;
+ document.getElementById('evolutionSummary').textContent=`Últimos 7 días: ${total} ejercicios registrados en ${active} días activos. Los días de descanso también forman parte de una planificación sostenible.`;
+}
+function render(){
+ const xp=data.xp||0, level=Math.floor(xp/500)+1, progress=xp%500;
+ document.getElementById('heroName').textContent=data.name||'ALFONSO';
+ document.getElementById('rankText').textContent='RANGO '+rank(xp)+' · '+rankName(rank(xp)).toUpperCase()+' · '+(data.equippedTitle||'DESPERTADO').toUpperCase();
+ document.getElementById('level').textContent=String(level).padStart(2,'0');
+ document.getElementById('totalXp').textContent=fmt(xp)+' TOTAL XP';
+ document.getElementById('xpLabel').textContent=progress+' / 500 XP';
+ document.getElementById('xpBar').style.width=(progress/500*100)+'%';
+ document.getElementById('sessions').textContent=new Set(data.logs.map(x=>x.date)).size;
+ document.getElementById('prs').textContent=data.prCount||0;
+ document.getElementById('xpStat').textContent=fmt(xp);
+ const today=dateISO(),wk=weekKey(today),weekLogs=data.logs.filter(x=>weekKey(x.date)===wk && [1,2,3,4,5].includes(weekday(x.date)));
+ const count=new Set(weekLogs.map(x=>x.date)).size;
+ document.getElementById('weekCount').textContent=Math.min(count,4)+'/4';
+ document.getElementById('dailyStatus').textContent=data.claimedDays.includes(today)?'COMPLETADA':'PENDIENTE';
+ document.getElementById('weeklyStatus').textContent=Math.min(count,4)+' / 4';
+ document.getElementById('weekStatus2').textContent=data.claimedWeeks.includes(wk)?'COMPLETADA':'PENDIENTE';
+ renderModules();
+ document.getElementById('firstStatus').textContent=data.logs.length?'COMPLETADA':'PENDIENTE';
+ document.getElementById('recordList').innerHTML=data.records.map(r=>`<div class="session"><div><strong>${esc(r.name)}</strong><span class="muted" style="display:block;margin-top:4px">${esc(r.detail||'Marca registrada')}</span></div><span class="pill">${r.weight===null?'—':fmt(r.weight)+' '+r.unit} · ${r.reps} reps</span></div>`).join('');
+ const sorted=[...data.logs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ const query=(document.getElementById('historySearch')?.value||'').trim().toLowerCase();
+ const filtered=sorted.filter(l=>[l.exercise,l.session,l.date,l.notes].some(v=>String(v||'').toLowerCase().includes(query)));
+ document.getElementById('historyList').innerHTML=filtered.length?filtered.map(l=>`<div class="logitem"><div class="loghead"><strong>${esc(l.exercise)}</strong><span class="pill">${esc(l.date)}</span></div><p>${esc(l.session)} · ${fmt(l.weight)} kg × ${l.reps} reps × ${l.sets} series${l.effort?' · '+esc(l.effort):''}</p>${l.notes?`<p>${esc(l.notes)}</p>`:''}</div>`).join(''):'<div class="empty-state">No hay registros que coincidan con esa búsqueda.</div>';
+ renderEvolution();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.tab));audioForTab(b.dataset.tab)}));
+
+// Audio System: local tracks, automatic ambience by active section, manual controls.
+const audioEl=document.getElementById('awakeningAudio'),audioFiles={home:null,quest:null,training:null,rank:null};let audioAutoEnabled=true,audioMuted=false,currentAudioKey='';
+function setAudioTrack(key){const file=audioFiles[key];if(!file||!audioEl)return;const url=URL.createObjectURL(file);audioEl.src=url;audioEl.volume=Number(document.getElementById('audioVolume').value||0.65);audioEl.muted=audioMuted;document.getElementById('audioTrackName').textContent=file.name;document.getElementById('audioContext').textContent='Ambiente: '+key.toUpperCase();currentAudioKey=key;if(audioAutoEnabled&&!audioMuted)audioEl.play().catch(()=>{document.getElementById('audioContext').textContent='Pulsa reproducir para permitir el audio'});}
+[['audioHome','home'],['audioQuest','quest'],['audioTraining','training'],['audioRank','rank']].forEach(([id,key])=>document.getElementById(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f){audioFiles[key]=f;if(key==='home')setAudioTrack(key)}}));
+document.getElementById('audioVolume').oninput=e=>{audioEl.volume=Number(e.target.value)};
+document.getElementById('audioAuto').onclick=()=>{audioAutoEnabled=!audioAutoEnabled;document.getElementById('audioAuto').textContent='AUTO: '+(audioAutoEnabled?'ACTIVADO':'DESACTIVADO')};
+document.getElementById('audioMute').onclick=()=>{audioMuted=!audioMuted;audioEl.muted=audioMuted;document.getElementById('audioMute').textContent=audioMuted?'ACTIVAR AUDIO':'SILENCIAR'};
+function audioForTab(tab){if(!audioAutoEnabled||!audioEl)return;const key=tab==='log'?'training':tab==='quests'?'quest':tab==='credits'?'rank':'home';if(audioFiles[key]&&currentAudioKey!==key)setAudioTrack(key)}
+
+document.getElementById('historySearch').addEventListener('input',render);document.getElementById('clearHistorySearch').onclick=()=>{document.getElementById('historySearch').value='';render()};
+document.getElementById('workoutDate').value=dateISO();
+document.getElementById('workoutForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const date=document.getElementById('workoutDate').value,exercise=document.getElementById('exercise').value.trim(),weight=Number(document.getElementById('weight').value),reps=Number(document.getElementById('reps').value),sets=Number(document.getElementById('sets').value);
+ if(!date||!exercise||weight<0||reps<1||sets<1)return;
+ const session=document.getElementById('sessionType').value;
+ const exerciseXP=Math.min(30,Math.max(5,Number(document.getElementById('exerciseXp').value)||5));
+ const previous=data.logs.filter(x=>String(x.exercise||'').trim().toLowerCase()===exercise.toLowerCase());
+ const baseline=data.records.find(r=>String(r.name||'').trim().toLowerCase()===exercise.toLowerCase());
+ const candidates=[...previous,...(baseline?[{weight:baseline.weight,reps:baseline.reps}]:[])];
+ const priorBest=candidates.reduce((best,x)=>!best||Number(x.weight||0)>Number(best.weight||0)||(Number(x.weight||0)===Number(best.weight||0)&&Number(x.reps||0)>Number(best.reps||0))?x:best,null);
+ const isPR=!priorBest||weight>Number(priorBest.weight||0)||(weight===Number(priorBest.weight||0)&&reps>Number(priorBest.reps||0));
+ const log={id:Date.now(),date,session,exercise,weight,reps,sets,effort:document.getElementById('effort').value,notes:document.getElementById('notes').value.trim()};
+ data.logs.push(log); data.xp=Math.max(0,Number(data.xp||0)+exerciseXP);
+ let earned=[`+${exerciseXP} XP por ejercicio`];
+ if(isPR){data.xp+=PR_XP;data.prCount=(data.prCount||0)+1;const compound=['press banca','sentadilla','peso muerto','press inclinado (barra)','dominadas','remo con barra'];data.attributePoints=(data.attributePoints||0)+(compound.includes(exercise.toLowerCase())?3:2);earned.push(`+${PR_XP} XP · NUEVO RÉCORD`);
+  const idx=data.records.findIndex(r=>String(r.name).toLowerCase()===exercise.toLowerCase());
+  const rec={name:exercise,weight,reps,unit:'kg',detail:'Récord actualizado'};
+  if(idx>=0)data.records[idx]=rec;else data.records.push(rec);
+ }
+ const sameDay=data.logs.filter(x=>x.date===date);
+ const uniqueExercises=new Set(sameDay.map(x=>String(x.exercise||'').trim().toLowerCase()).filter(Boolean));
+ if(uniqueExercises.size>=5&&!data.claimedDays.includes(date)){data.xp+=ROUTINE_XP;data.claimedDays.push(date);earned.push(`+${ROUTINE_XP} XP · RUTINA COMPLETA`)}
+ const wk=weekKey(date),days=new Set(data.logs.filter(x=>weekKey(x.date)===wk&&[1,2,3,4,5].includes(weekday(x.date))).map(x=>x.date));
+ if(days.size>=4&&!data.claimedWeeks.includes(wk)){data.xp+=WEEKLY_XP;data.attributePoints=(data.attributePoints||0)+1;data.claimedWeeks.push(wk);earned.push(`+${WEEKLY_XP} XP · SEMANA COMPLETADA`)}
+ save(); alert('EJERCICIO REGISTRADO\n'+earned.join('\n'));
+ e.target.reset();document.getElementById('workoutDate').value=dateISO();document.getElementById('sets').value=3;
+});
+document.getElementById('abandonSession').onclick=()=>{const date=document.getElementById('workoutDate').value||dateISO();if(data.penalties.some(p=>p.date===date&&p.reason==='Abandono voluntario')){alert('Ya existe una penalización por abandono para esta fecha.');return;}if(!confirm('¿Confirmas que abandonaste voluntariamente la sesión? No registres penalización por descanso, dolor, enfermedad, lesión, mareo o seguridad.'))return;data.xp=Math.max(0,Number(data.xp||0)-ABANDON_PENALTY);data.penalties.push({date,amount:ABANDON_PENALTY,reason:'Abandono voluntario'});save();alert('Penalización aplicada: −100 XP');};
+document.getElementById('simpleSetPenalty').onclick=()=>{const date=document.getElementById('workoutDate').value||dateISO();if(!confirm('¿Fue una decisión voluntaria de omitir un set sencillo que podías realizar con seguridad? No registres penalización por dolor, fatiga inusual o seguridad.'))return;data.xp=Math.max(0,Number(data.xp||0)-SIMPLE_SET_PENALTY);data.penalties.push({date,amount:SIMPLE_SET_PENALTY,reason:'Set sencillo omitido voluntariamente'});save();alert('Penalización aplicada: −20 XP');};
+document.getElementById('restDate').value=dateISO();document.getElementById('saveRest').onclick=()=>{const date=document.getElementById('restDate').value;if(!date)return;data.restLogs.push({date,status:document.getElementById('restStatus').value,note:document.getElementById('restNote').value.trim()});save();document.getElementById('restNote').value='';alert('Registro de recuperación guardado. Sin penalización.');};
+document.getElementById('clearForm').onclick=()=>{document.getElementById('workoutForm').reset();document.getElementById('workoutDate').value=dateISO();document.getElementById('sets').value=3};
+document.getElementById('saveName').onclick=()=>{data.name=document.getElementById('nameInput').value.trim().toUpperCase()||'ALFONSO';save();alert('Perfil actualizado')};
+document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-awakening-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importButton').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.logs)||!Array.isArray(d.records))throw Error();data=normalizeData(d);save();alert('Respaldo importado')}catch(err){alert('No se pudo importar. Verifica que sea un respaldo de PROJECT AWAKENING.')}e.target.value=''};
+document.getElementById('resetData').onclick=()=>{if(confirm('¿Restablecer todos los registros y XP de este dispositivo? Exporta un respaldo antes si quieres conservarlos.')){data=freshData();save()}};
+document.getElementById('nameInput').value=data.name||'ALFONSO';
+render();
+</script>
+<script>
+// PWA: register the offline cache and activate updated versions automatically.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker:', err));
+  });
+}
+</script>
+</body>
+</html>
