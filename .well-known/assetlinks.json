@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.awakeningapp.twa",
+        "sha256_cert_fingerprints": ["3D:38:42:EC:DD:4E:55:04:6D:86:C4:F1:5E:58:48:E9:B9:BC:9E:FA:27:08:20:9A:EF:A6:41:FD:FE:D2:C4:7A"]
+      }
+    }]
